@@ -20,7 +20,7 @@ export default function App() {
           <Login onLogin={(u) => { setUser(u); setRoute("dashboard"); }} goToSignup={() => setRoute("signup")} />
         )}
         {!user && route === "signup" && (
-          <Signup onSignup={(u) => { setUser(u); setRoute("dashboard"); }} />
+          <Signup onSignup={(u) => { setUser(u); setRoute("dashboard"); }}onLogin={()=>setRoute("login")} />
         )}
         {user && route === "dashboard" && <Dashboard user={user} />}
         {user && route === "chat" && <Chatbot user={user} />}

@@ -1,7 +1,8 @@
 // Signup.jsx
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-export default function Signup({ onSignup }) {
+export default function Signup( { onSignup, onLogin}) {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -69,6 +70,15 @@ export default function Signup({ onSignup }) {
         <button className="btn-primary" style={{ width: "100%", marginTop: 12 }} type="submit">
           Register
         </button>
+                <p style={{ textAlign: "center", marginTop: 10 }}>
+          I already have Account?{" "}
+          <span
+            onClick={onLogin}
+            style={{ color: "blue", cursor: "pointer" }}
+          >
+            Login
+          </span>
+        </p>
       </form>
     </div>
   );
