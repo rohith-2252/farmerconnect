@@ -1,0 +1,55 @@
+.schemes-container {
+  padding: 40px 60px;
+  background: #f8faf8;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+.schemes-title {
+  text-align: center;
+  color: #2d6a4f;
+  margin-bottom: 30px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.schemes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.scheme-card {
+  background: white;
+  border: 1px solid #cce3d1;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.scheme-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0, 128, 0, 0.1);
+}
+
+.scheme-name {
+  color: #1b4332;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.scheme-details {
+  margin-top: 10px;
+  color: #444;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.scheme-card.active {
+  border-color: #52b788;
+  background: #e9f7ef;
+}
