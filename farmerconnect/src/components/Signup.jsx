@@ -1,16 +1,19 @@
+// Signup.jsx
 import React, { useState } from "react";
 
-export default function Login({ onLogin }) {
-  const [name, setName] = useState("");
+export default function Signup({ onSignup }) {
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [lang, setLang] = useState("English");
 
-  async function submit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    if (!name || !phone || !password) return alert("Please fill all fields");
+    if (!username || !email || !phone || !password)
+      return alert("Please fill all fields");
 
-    const userData = { name, phone, password, lang };
+    const userData = { username, email, phone, password, lang };
 
     try {
       const res = await fetch("http://localhost:5000/api/users/register", {
@@ -22,7 +25,7 @@ export default function Login({ onLogin }) {
       const data = await res.json();
       if (res.ok) {
         alert("Registration Successful!");
-        onLogin(data.user);
+        onSignup(data.user);
       } else {
         alert(data.message || "Failed to register");
       }
@@ -34,12 +37,15 @@ export default function Login({ onLogin }) {
 
   return (
     <div className="login-center">
-      <form className="login-card card" onSubmit={submit}>
+      <form className="login-card card" onSubmit={handleSubmit}>
         <h1>Farmer Hub</h1>
-        <p>Sign Up</p>
+        <p>Create your account</p>
 
-        <label className="small">Full name</label>
-        <input className="input" value={name} onChange={(e) => setName(e.target.value)} />
+        <label className="small">Username</label>
+        <input className="input" value={username} onChange={(e) => setUsername(e.target.value)} />
+
+        <label className="small">Email</label>
+        <input className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
 
         <label className="small">Password</label>
         <input
@@ -49,10 +55,10 @@ export default function Login({ onLogin }) {
           onChange={(e) => setPassword(e.target.value)}
         />
 
-        <label className="small">Mobile number</label>
+        <label className="small">Phone Number</label>
         <input className="input" value={phone} onChange={(e) => setPhone(e.target.value)} />
 
-        <label className="small">Preferred language</label>
+        <label className="small">Preferred Language</label>
         <select className="select" value={lang} onChange={(e) => setLang(e.target.value)}>
           <option>English</option>
           <option>हिन्दी</option>
@@ -61,7 +67,7 @@ export default function Login({ onLogin }) {
         </select>
 
         <button className="btn-primary" style={{ width: "100%", marginTop: 12 }} type="submit">
-          Login / Register
+          Register
         </button>
       </form>
     </div>
